@@ -1,0 +1,95 @@
+{
+  "operation": "GET /:id/embed/",
+  "kind": "rest",
+  "effect": "read",
+  "navigation": true,
+  "resourceType": "document",
+  "host": "www.instagram.com",
+  "method": "GET",
+  "path": "/:id/embed/",
+  "handWritten": "Written by hand from pages fetched on 2026-12-21, types only: the capture tool was not run.",
+  "request": {
+    "headers": {
+      "accept": "text/html"
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "contentType": "text/html",
+      "body": {
+        "kind": "html",
+        "note": "The data is JSON text in a script, under the key contextJSON; null for an account Instagram does not show.",
+        "outline": [
+          {
+            "tag": "script",
+            "many": true,
+            "text": true
+          }
+        ],
+        "contextJSON": {
+          "context": {
+            "username": "string",
+            "full_name": "string",
+            "followers_count": "number",
+            "posts_count": "number",
+            "graphql_media": [
+              {
+                "shortcode_media": {
+                  "__typename": "string",
+                  "id": "string",
+                  "shortcode": "string",
+                  "is_video": "boolean",
+                  "display_url": "string",
+                  "taken_at_timestamp": "number",
+                  "owner": {
+                    "id": "string",
+                    "username": "string"
+                  },
+                  "edge_media_to_caption": {
+                    "edges": [
+                      {
+                        "node": {
+                          "text": "string"
+                        }
+                      }
+                    ]
+                  },
+                  "edge_liked_by": {
+                    "count": "number"
+                  },
+                  "edge_media_to_comment": {
+                    "count": "number"
+                  },
+                  "like_and_view_counts_disabled": "boolean",
+                  "location": {
+                    "id": "string",
+                    "name": "string",
+                    "slug": "string"
+                  },
+                  "coauthor_producers": [
+                    {
+                      "username": "string"
+                    }
+                  ],
+                  "pinned_for_users": [],
+                  "edge_sidecar_to_children": {
+                    "edges": [
+                      {
+                        "node": {
+                          "__typename": "string",
+                          "display_url": "string",
+                          "is_video": "boolean"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

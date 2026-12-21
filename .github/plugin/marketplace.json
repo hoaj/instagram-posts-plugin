@@ -1,0 +1,16 @@
+{
+  "name": "instagram-posts",
+  "owner": {
+    "name": "hoaj"
+  },
+  "metadata": {
+    "description": "Read the newest posts of public Instagram accounts, signed out."
+  },
+  "plugins": [
+    {
+      "name": "instagram-posts",
+      "source": "./",
+      "description": "Read the newest posts of public Instagram accounts, signed out."
+    }
+  ]
+}

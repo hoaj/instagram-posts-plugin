@@ -1,0 +1,17 @@
+{
+  "name": "instagram-posts",
+  "description": "Read the newest posts of public Instagram accounts, signed out.",
+  "version": "0.1.0",
+  "author": {
+    "name": "hoaj"
+  },
+  "repository": "https://github.com/hoaj/instagram-posts-plugin",
+  "keywords": [
+    "instagram-posts"
+  ],
+  "skills": [
+    "./skills/instagram-posts",
+    "./skills/instagram-posts-deploy",
+    "./skills/instagram-posts-feedback"
+  ]
+}
