@@ -2,7 +2,11 @@
 import { z } from "zod";
 
 const count = z.object({ count: z.number() }).nullish();
-const media = z.object({ __typename: z.string().min(1), display_url: z.string().min(1), is_video: z.boolean().nullish() });
+const media = z.object({
+  __typename: z.string().min(1),
+  display_url: z.string().min(1),
+  display_resources: z.array(z.object({ src: z.string().min(1), config_width: z.number() })).nullish(),
+});
 
 /** A post as the page holds it: only the fields read here. */
 export const node = media.extend({
@@ -49,6 +53,15 @@ export function contextOf(scripts: readonly string[]): unknown {
   return undefined;
 }
 
+/**
+ * The largest image that is whole. `display_url` is often cut to a square, which cuts the date off a poster; a cut one
+ * says so in its address (`stp=c0.128.1088.1088a_…`). When every one is cut, `display_url`.
+ */
+export function wholeImage(m: z.output<typeof media>): string {
+  const whole = (m.display_resources ?? []).filter((r) => !/[?&]stp=c\d/.test(r.src));
+  return whole.sort((a, b) => b.config_width - a.config_width)[0]?.src ?? m.display_url;
+}
+
 const KINDS: Record<string, "photo" | "video" | "carousel"> = { GraphImage: "photo", GraphVideo: "video", GraphSidecar: "carousel" };
 
 export function toPost(n: Node) {
@@ -64,7 +77,7 @@ export function toPost(n: Node) {
     location: n.location?.name ?? null,
     pinned: (n.pinned_for_users ?? []).length > 0,
     // a video's is its cover
-    images: (parts.length ? parts : [n]).map((p) => p.display_url),
+    images: (parts.length ? parts : [n]).map(wholeImage),
     likesCount: n.like_and_view_counts_disabled ? null : (n.edge_liked_by?.count ?? null),
     commentsCount: n.edge_media_to_comment?.count ?? null,
   };
