@@ -2,7 +2,7 @@
 name: instagram-posts
 description: "Use when the user or a job wants the newest posts of a public Instagram account (a bar, a venue, a shop, an organiser), given its link or @name: text, time, link, images and counts. Reads the account signed out, the 6 posts Instagram shows on the page it serves for embedding a profile. Read only."
 ---
-<!-- version: 0.1.0 -->
+<!-- version: 0.1.1 -->
 
 # instagram-posts
 
@@ -27,7 +27,7 @@ Run the command the user's question needs. There is no setup step; recover only 
 
 - **Only the 6 newest posts**, and no way to page further. To follow an account, read it often enough and pass the time of the last post you saw as `--since`: `reachedSince: false` means posts between may be missing. It is null without `--since`.
 - **Kept readings:** a reading is kept in the CLI's state folder and used again for an hour (`fromCache`, `readAt`). `--max-age 0` asks Instagram anyway; do that only when the user needs this minute's posts.
-- `text` is the whole caption, or null. What a poster says only in its picture is not in it: look at `images`. Their addresses stop working after some days, so fetch one when you need it. A video's image is its cover.
+- `text` is the whole caption, or null. What a poster says only in its picture is not in it: look at `images` (whole, not the square Instagram crops them to). Their addresses stop working after some days, so fetch one when you need it. A video's image is its cover.
 - `pinned` posts may be old. `likesCount` is null when the account hides it.
 - **Exit 2 for a name that looks right:** no such account, or one that is private or has turned embedding off. Instagram does not say which.
 - **`SITE_CLI_PROXY`** (`http://user:password@host:port`, comma-separated for several) sends the requests through a proxy, for a server whose own address Instagram answers with its sign-in page.

@@ -41,6 +41,7 @@
                   "shortcode": "string",
                   "is_video": "boolean",
                   "display_url": "string",
+                  "display_resources": [{"src": "string", "config_width": "number", "config_height": "number"}],
                   "taken_at_timestamp": "number",
                   "owner": {
                     "id": "string",
@@ -79,6 +80,7 @@
                         "node": {
                           "__typename": "string",
                           "display_url": "string",
+                          "display_resources": [{"src": "string", "config_width": "number", "config_height": "number"}],
                           "is_video": "boolean"
                         }
                       }

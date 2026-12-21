@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { Client } from "../src/runtime/call";
 import { fetchProxy } from "../src/runtime/proxy";
 import postList from "../src/commands/post-list";
-import { userName } from "../src/lib/posts";
+import { userName, wholeImage } from "../src/lib/posts";
 import site from "../src/site";
 import { failure, fakeFetch, html, makeDeps, tempHome } from "./helpers";
 
@@ -97,6 +97,15 @@ describe("post list", () => {
 test("an account from a link, @name or name", () => {
   expect(["https://instagram.com/Raindogs_NV", "@raindogs_nv", "raindogs_nv/"].map(userName)).toEqual(["raindogs_nv", "raindogs_nv", "raindogs_nv"]);
   expect(["", "../x", "a b", "https://example.com/a"].map(userName)).toEqual([undefined, undefined, undefined, undefined]);
+});
+
+test("an image is the largest whole one: the square Instagram shows cuts the date off a poster", () => {
+  const square = "https://img.example/1.jpg?stp=c0.128.1088.1088a_dst-jpg_s1080x1080&x=1";
+  const r = (src: string, config_width: number) => ({ src, config_width });
+  const m = (...display_resources: ReturnType<typeof r>[]) => ({ __typename: "GraphImage", display_url: square, display_resources });
+  expect(wholeImage(m(r("https://img.example/1.jpg?stp=dst-jpg_p640x640", 640), r(square, 1080)))).toBe("https://img.example/1.jpg?stp=dst-jpg_p640x640");
+  expect(wholeImage(m(r("https://img.example/a.jpg?stp=dst-jpg_p640x640", 640), r("https://img.example/b.jpg", 1080)))).toBe("https://img.example/b.jpg");
+  expect(wholeImage(m(r(square, 1080)))).toBe(square);
 });
 
 test("SITE_CLI_PROXY: one of the list, never shown when wrong", () => {

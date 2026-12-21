@@ -8,7 +8,7 @@ export default defineSite({
   plugin: "instagram-posts",
   skill: "instagram-posts",
   repo: "hoaj/instagram-posts-plugin",
-  version: "0.1.0",
+  version: "0.1.1",
   generatedWith: "0.35.3",
   origin: "https://www.instagram.com",
   graphqlPath: "/graphql",
